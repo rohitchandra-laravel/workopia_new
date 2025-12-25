@@ -1,0 +1,34 @@
+<!-- Header -->
+<header class="bg-blue-900 text-white p-4">
+    <div class="xl:container mx-auto flex justify-between items-center">
+        <h1 class="text-3xl font-semibold">
+            <a href="{{ route('home') }}">Workopia</a>
+        </h1>
+        <nav class="hidden md:flex items-center space-x-4">
+            <x-nav-link url="{{route('home')}}" :active="request()->routeIs('home')">Home</x-nav-link>
+            <x-nav-link url="{{route('jobs.index')}}" :active="request()->routeIs('jobs.index')">All Jobs</x-nav-link>
+            <x-nav-link url="{{route('jobs.saved')}}" :active="request()->routeIs('jobs.saved')">Saved Jobs</x-nav-link>
+            <x-nav-link url="/login" :active="request()->is('login')">Login</x-nav-link>
+            <x-nav-link url="/register" :active="request()->is('register')">Register</x-nav-link>
+            <x-nav-link url="/dashboard" :active="request()->is('dashboard')" icon="gauge">
+                Dashboard
+            </x-nav-link>
+            <x-button-link url="{{ route('jobs.create') }}" icon="edit">Create Jobs</x-button-link>
+        </nav>
+        <button id="hamburger" class="text-white md:hidden flex items-center">
+            <i class="fa fa-bars text-2xl"></i>
+        </button>
+    </div>
+    <!-- Mobile Menu -->
+    <nav id="mobile-menu" class=" md:hidden bg-blue-900 text-white mt-5 pb-4 space-y-2">
+
+        <x-nav-link url="/jobs" :active="request()->is('jobs')" :mobile="true">All Jobs</x-nav-link>
+        <x-nav-link url="/jobs/saved" :active="request()->is('jobs/saved')" :mobile="true">Saved Jobs</x-nav-link>
+        <x-nav-link url="/login" :active="request()->is('login')" :mobile="true">Login</x-nav-link>
+        <x-nav-link url="/register" :active="request()->is('register')" :mobile="true">Register</x-nav-link>
+        <x-nav-link url="/dashboard" :active="request()->is('dashboard')" icon="gauge" :mobile="true">
+            Dashboard
+        </x-nav-link>
+        <x-button-link url="/jobs/create" icon="edit" :block="true">Create Jobs</x-button-link>
+    </nav>
+</header>

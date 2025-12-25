@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --container-sm: 640px;
+
+    --container-md: 768px;
+
+    --container-lg: 1024px;
+
+    --container-xl: 1280px;
+
+    --container-2xl: 1536px;
+
+    --container-padding: 1.5rem;
+
+
+    --font-sans: 'IBM Plex Sans';
+    --default-font-family: "IBM Plex Sans", sans-serif;
+
+
+}
+
+@layer components {
+    .container {
+        margin-inline: auto;
+        padding-inline: var(--container-padding);
+    }
+}
